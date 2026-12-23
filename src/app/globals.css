@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-void: #000000;
+  --color-obsidian: #060608;
+  --color-charcoal: #0c0c10;
+  --color-graphite: #15151a;
+  --color-steel: #24252d;
+  --color-ash: #5a5e68;
+  --color-titanium: #8f949f;
+  --color-silver: #cacdd4;
+  --color-platinum: #f3f4f6;
+  --color-rim: #dbe3ee;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --void: #000000;
+  --obsidian: #060608;
+  --charcoal: #0c0c10;
+  --graphite: #15151a;
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hairline-strong: rgba(255, 255, 255, 0.18);
+  --ash: #5a5e68;
+  --titanium: #8f949f;
+  --silver: #cacdd4;
+  --platinum: #f3f4f6;
+}
+
+html {
+  background-color: var(--void);
+  color: var(--platinum);
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--void);
+  color: var(--platinum);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: rgba(243, 244, 246, 0.92);
+  color: #000000;
+}
+
+:focus-visible {
+  outline: 1px solid rgba(243, 244, 246, 0.72);
+  outline-offset: 3px;
+}
+
+/* Subtle architectural film texture over deep surfaces */
+.studio-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 0.5px, transparent 0.5px);
+  background-size: 28px 28px;
+}
+
+.hairline-t {
+  border-top: 1px solid var(--hairline);
+}
+
+.hairline-b {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.hairline-l {
+  border-left: 1px solid var(--hairline);
+}
+
+.hairline-r {
+  border-right: 1px solid var(--hairline);
+}
+
+.hairline-all {
+  border: 1px solid var(--hairline);
+}
+
+/* Subtle diagonal cinematic light sweep on hero backdrop */
+@keyframes lightShaftDrift {
+  0%,
+  100% {
+    opacity: 0.48;
+    transform: translate3d(0, 0, 0) rotate(-32deg);
+  }
+  50% {
+    opacity: 0.66;
+    transform: translate3d(2%, -1%, 0) rotate(-31deg);
+  }
+}
+
+.light-shaft {
+  animation: lightShaftDrift 14s ease-in-out infinite;
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .light-shaft {
+    animation: none;
+  }
+}
