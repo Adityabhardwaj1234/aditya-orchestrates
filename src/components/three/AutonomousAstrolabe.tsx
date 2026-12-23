@@ -44,9 +44,9 @@ function createMachinedRingGeometry(
   const geom = new THREE.ExtrudeGeometry(shape, {
     depth,
     bevelEnabled: true,
-    bevelThickness: 0.026,
-    bevelSize: 0.02,
-    bevelSegments: 5,
+    bevelThickness: 0.024,
+    bevelSize: 0.018,
+    bevelSegments: 3,
     curveSegments: segments,
   });
   geom.translate(0, 0, -depth / 2);
@@ -84,8 +84,8 @@ export function AutonomousAstrolabe({
   const maps = useMemo(() => createBrushedMetalMaps(), []);
 
   const geometries = useMemo(() => {
-    const segHigh = isMobile ? 96 : 160;
-    const segMid = isMobile ? 80 : 128;
+    const segHigh = isMobile ? 72 : 112;
+    const segMid = isMobile ? 56 : 88;
 
     const outerPrimary = createMachinedRingGeometry(2.16, 2.42, 0.24, Math.PI * 2, segHigh);
     const outerFlangeA = createMachinedRingGeometry(2.43, 2.53, 0.12, Math.PI * 0.72, segMid);
@@ -115,61 +115,48 @@ export function AutonomousAstrolabe({
   }, [isMobile]);
 
   const materials = useMemo(() => {
-    // Satin heavy machined titanium (ultra-low bumpScale eliminates harsh surface noise)
-    const darkTitanium = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color("#232730"),
+    // Satin heavy machined titanium (silky uniform lathe grain + fast GPU shader)
+    const darkTitanium = new THREE.MeshStandardMaterial({
+      color: new THREE.Color("#262b35"),
       metalness: 0.96,
-      roughness: 0.25,
+      roughness: 0.24,
       bumpMap: maps.bumpMap,
-      bumpScale: 0.0028,
+      bumpScale: 0.0024,
       roughnessMap: maps.roughnessMap,
-      clearcoat: 0.35,
-      clearcoatRoughness: 0.22,
-      reflectivity: 0.95,
     });
 
-    const obsidianAnodized = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color("#101318"),
+    const obsidianAnodized = new THREE.MeshStandardMaterial({
+      color: new THREE.Color("#11141b"),
       metalness: 0.92,
       roughness: 0.18,
       bumpMap: maps.bumpMap,
-      bumpScale: 0.0018,
-      clearcoat: 0.65,
-      clearcoatRoughness: 0.14,
-      reflectivity: 1,
+      bumpScale: 0.0016,
     });
 
-    const brushedSilver = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color("#858c99"),
+    const brushedSilver = new THREE.MeshStandardMaterial({
+      color: new THREE.Color("#8a92a1"),
       metalness: 0.98,
-      roughness: 0.21,
+      roughness: 0.2,
       bumpMap: maps.bumpMap,
-      bumpScale: 0.002,
-      clearcoat: 0.45,
-      clearcoatRoughness: 0.16,
+      bumpScale: 0.0018,
     });
 
+    // Lightweight glossy smoked glass without expensive multi-pass transmission FBO
     const smokedGlass = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color("#1a1f28"),
-      metalness: 0.12,
-      roughness: 0.07,
-      transmission: isMobile ? 0 : 0.32,
+      color: new THREE.Color("#1b212c"),
+      metalness: 0.18,
+      roughness: 0.08,
       transparent: true,
-      opacity: isMobile ? 0.52 : 0.68,
-      thickness: 0.38,
-      ior: 1.48,
-      reflectivity: 0.9,
+      opacity: 0.56,
+      reflectivity: 0.95,
       clearcoat: 1,
-      clearcoatRoughness: 0.05,
+      clearcoatRoughness: 0.06,
     });
 
-    const obsidianCore = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color("#0a0c11"),
-      metalness: 0.88,
-      roughness: 0.07,
-      clearcoat: 1,
-      clearcoatRoughness: 0.04,
-      reflectivity: 1,
+    const obsidianCore = new THREE.MeshStandardMaterial({
+      color: new THREE.Color("#0b0d13"),
+      metalness: 0.92,
+      roughness: 0.08,
     });
 
     const edgeSilver = new THREE.LineBasicMaterial({
@@ -373,7 +360,7 @@ export function AutonomousAstrolabe({
       <color attach="background" args={["#000000"]} />
 
       {/* Studio softbox environment producing seamless liquid titanium highlights */}
-      <Environment resolution={512} frames={1}>
+      <Environment resolution={128} frames={1}>
         <Lightformer
           form="rect"
           intensity={3.4}

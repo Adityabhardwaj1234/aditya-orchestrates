@@ -161,7 +161,7 @@ export function HeroCanvas({
           <Suspense fallback={fallback}>
             <Canvas
               frameloop={isVisible ? "always" : "never"}
-              dpr={isMobile ? [1, 1.5] : [1, 2]}
+              dpr={[1, 1.5]}
               camera={{ position: [0, 0, isMobile ? 8.2 : 6.7], fov: 36 }}
               gl={{
                 antialias: true,
