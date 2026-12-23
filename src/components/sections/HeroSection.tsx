@@ -46,9 +46,9 @@ export function HeroSection() {
     <section
       id="hero"
       ref={sectionRef}
-      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-void pt-[72px]"
+      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-void pt-[88px]"
     >
-      {/* Diagonal cinema light shafts (inspired by reference studio aesthetic) */}
+      {/* Diagonal cinema light shafts */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
         <div
           className="light-shaft absolute -top-[24%] left-[44%] h-[155%] w-[18vw] min-w-[160px] max-w-[300px] bg-gradient-to-b from-white/[0.11] via-white/[0.03] to-transparent blur-2xl"
@@ -57,34 +57,31 @@ export function HeroSection() {
           className="light-shaft absolute -top-[30%] left-[62%] h-[160%] w-[7vw] min-w-[70px] max-w-[120px] bg-gradient-to-b from-white/[0.07] via-white/[0.02] to-transparent blur-xl"
           style={{ animationDelay: "-6s" }}
         />
-        {/* Radial vignette keeping typography razor-legible over pure black */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_25%_55%,rgba(0,0,0,0.88)_0%,rgba(0,0,0,0.45)_52%,rgba(0,0,0,0.22)_100%)]" />
-        {/* Mobile legibility scrim behind bottom-anchored typography */}
-        <div className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-black via-black/88 to-transparent md:hidden" />
-        {/* Bottom fade seamlessly into About */}
+        <div className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-black via-black/90 to-transparent md:hidden" />
         <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-obsidian via-black/70 to-transparent" />
       </div>
 
-      {/* Interactive 3D Autonomous Astrolabe */}
+      {/* Interactive draggable 3D Heavy Titanium Astrolabe */}
       <HeroCanvas scrollProgressRef={scrollProgressRef} />
 
       {/* Top whisper-quiet metadata line */}
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-[clamp(1.25rem,4vw,4rem)] pt-5 md:pt-8">
+      <div className="pointer-events-none relative z-10 mx-auto w-full max-w-[1440px] px-[clamp(1.25rem,4vw,4rem)] pt-3 md:pt-5">
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.15, ease: EASE_SETTLE }}
-          className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-3.5 font-mono text-[10px] uppercase tracking-[0.22em] text-titanium"
+          className="flex flex-wrap items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.22em] text-titanium"
         >
           <span>{SITE.eyebrow}</span>
           <span className="hidden sm:inline">
-            AI Systems · Multi-Agent Orchestration · {SITE.handle}
+            Drag sculpture to spin · {SITE.handle}
           </span>
         </motion.div>
       </div>
 
-      {/* Main monumental typography anchor */}
-      <div className="relative z-10 mx-auto my-auto w-full max-w-[1440px] px-[clamp(1.25rem,4vw,4rem)] py-10 md:py-24">
+      {/* Main monumental typography anchor (pointer-events-none wrapper lets drags pass straight to 3D orb) */}
+      <div className="pointer-events-none relative z-10 mx-auto my-auto w-full max-w-[1440px] px-[clamp(1.25rem,4vw,4rem)] py-10 md:py-20">
         <div className="max-w-[780px] pt-[24vh] sm:pt-[20vh] md:pt-0">
           <MaskedLine immediate delay={0.2}>
             <span className="mb-3 block font-mono text-[11px] uppercase tracking-[0.26em] text-silver/90">
@@ -92,7 +89,7 @@ export function HeroSection() {
             </span>
           </MaskedLine>
 
-          <h1 className="font-display text-[clamp(3rem,8.4vw,7.9rem)] leading-[0.92] font-medium tracking-[-0.04em] text-platinum">
+          <h1 className="font-display text-[clamp(3rem,8vw,7.4rem)] leading-[1.06] font-medium tracking-[-0.032em] text-platinum">
             <MaskedLine immediate delay={0.3}>
               <span>Aditya</span>
             </MaskedLine>
@@ -102,7 +99,7 @@ export function HeroSection() {
           </h1>
 
           <MaskedLine immediate delay={0.58}>
-            <span className="mt-4 block font-display text-[clamp(1.45rem,3vw,2.5rem)] leading-[1.1] font-light tracking-[-0.025em] text-platinum/92 md:mt-5">
+            <span className="mt-4 block font-display text-[clamp(1.45rem,3vw,2.5rem)] leading-[1.15] font-light tracking-[-0.025em] text-platinum/92 md:mt-5">
               Engineering{" "}
               <span className="font-serif text-[1.14em] italic font-normal text-rim">
                 Autonomy.
@@ -123,11 +120,11 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.86, ease: EASE_SETTLE }}
-            className="mt-6 flex flex-wrap items-center gap-5 sm:mt-9 sm:gap-6"
+            className="pointer-events-auto mt-6 flex flex-wrap items-center gap-5 sm:mt-9 sm:gap-6"
           >
             <a
               href="#projects"
-              className="group relative inline-flex items-center gap-3 border border-white/30 bg-black/65 px-5 py-3 font-mono text-[10.5px] uppercase tracking-[0.2em] text-platinum backdrop-blur-sm transition-all duration-300 hover:border-platinum hover:bg-platinum hover:text-void sm:px-6 sm:py-3.5 sm:text-[11px]"
+              className="group relative inline-flex items-center gap-3 rounded-full border border-white/30 bg-black/65 px-6 py-3 font-mono text-[10.5px] uppercase tracking-[0.2em] text-platinum backdrop-blur-md transition-all duration-300 hover:border-platinum hover:bg-platinum hover:text-void sm:py-3.5 sm:text-[11px]"
             >
               <span>Explore Selected Work</span>
               <span
@@ -149,13 +146,13 @@ export function HeroSection() {
       </div>
 
       {/* Bottom cue & circular progress ring */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] items-end justify-between px-[clamp(1.25rem,4vw,4rem)] pb-6 md:pb-8">
+      <div className="pointer-events-none relative z-10 mx-auto flex w-full max-w-[1440px] items-end justify-between px-[clamp(1.25rem,4vw,4rem)] pb-6 md:pb-8">
         <motion.a
           href="#about"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 1.05 }}
-          className="group inline-flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.22em] text-titanium transition-colors hover:text-platinum"
+          className="pointer-events-auto group inline-flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.22em] text-titanium transition-colors hover:text-platinum"
         >
           <span>Scroll to explore</span>
           <ArrowDown

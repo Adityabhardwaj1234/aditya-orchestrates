@@ -3,6 +3,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { SITE } from "@/data/site";
 import { HairlineRule, MaskedLine, Reveal } from "@/components/motion/Reveal";
+import { DottedWavesBackdrop } from "@/components/motion/DottedWavesBackdrop";
 
 export function ContactSection() {
   return (
@@ -10,6 +11,11 @@ export function ContactSection() {
       id="contact"
       className="relative overflow-hidden bg-void py-[clamp(6rem,13vw,11.5rem)]"
     >
+      {/* Subtle interactive monochrome dotted waves horizon */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%]" aria-hidden="true">
+        <DottedWavesBackdrop variant="monochrome" />
+        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-void to-transparent" />
+      </div>
       {/* Restrained studio rim glow behind CTA */}
       <div
         className="pointer-events-none absolute top-1/2 left-1/2 h-[420px] w-[680px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/[0.045] blur-[120px]"

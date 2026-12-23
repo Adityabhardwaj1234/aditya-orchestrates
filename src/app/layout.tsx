@@ -7,6 +7,7 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/data/site";
+import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -113,7 +114,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        {children}
+        <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>
     </html>
   );

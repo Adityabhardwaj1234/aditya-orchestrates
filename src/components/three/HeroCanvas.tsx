@@ -2,7 +2,10 @@
 
 import React, { Component, Suspense, useEffect, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
-import { AutonomousAstrolabe } from "./AutonomousAstrolabe";
+import {
+  AutonomousAstrolabe,
+  type SpinPhysicsState,
+} from "./AutonomousAstrolabe";
 import { AstrolabeFallback } from "./AstrolabeFallback";
 
 interface ErrorBoundaryState {
@@ -49,10 +52,21 @@ export function HeroCanvas({
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const pointerRef = useRef({ x: 0, y: 0 });
+  const dragPrevRef = useRef({ x: 0, y: 0 });
+  const spinRef = useRef<SpinPhysicsState>({
+    angleX: 0,
+    angleY: 0,
+    velX: 0,
+    velY: 0,
+    accel: 0,
+    dragging: false,
+  });
+
   const [supported, setSupported] = useState<boolean | null>(null);
   const [isVisible, setIsVisible] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
 
   useEffect(() => {
     const mqReduce = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -70,13 +84,39 @@ export function HeroCanvas({
     const onPointerMove = (e: PointerEvent) => {
       pointerRef.current.x = (e.clientX / window.innerWidth) * 2 - 1;
       pointerRef.current.y = -((e.clientY / window.innerHeight) * 2 - 1);
+
+      if (spinRef.current.dragging) {
+        const dx = e.clientX - dragPrevRef.current.x;
+        const dy = e.clientY - dragPrevRef.current.y;
+        dragPrevRef.current = { x: e.clientX, y: e.clientY };
+
+        const impulseY = dx * 0.0055;
+        const impulseX = dy * 0.0042;
+        spinRef.current.angleY += impulseY;
+        spinRef.current.angleX = THREE_CLAMP(spinRef.current.angleX + impulseX, -0.75, 0.75);
+        // Smooth velocity accumulation for weighty titanium throw
+        spinRef.current.velY = spinRef.current.velY * 0.45 + impulseY * 0.55;
+        spinRef.current.velX = spinRef.current.velX * 0.45 + impulseX * 0.55;
+      }
     };
+
+    const onPointerUp = () => {
+      if (spinRef.current.dragging) {
+        spinRef.current.dragging = false;
+        setIsDragging(false);
+      }
+    };
+
     window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerup", onPointerUp, { passive: true });
+    window.addEventListener("pointercancel", onPointerUp, { passive: true });
 
     return () => {
       mqReduce.removeEventListener("change", onReduce);
       mqMobile.removeEventListener("change", onMobile);
       window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerUp);
     };
   }, []);
 
@@ -91,6 +131,14 @@ export function HeroCanvas({
     return () => observer.disconnect();
   }, []);
 
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    // Only capture primary button or touch drag
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    spinRef.current.dragging = true;
+    dragPrevRef.current = { x: e.clientX, y: e.clientY };
+    setIsDragging(true);
+  };
+
   const fallback = (
     <div className="flex h-full w-full items-center justify-center md:justify-end md:pr-[6vw]">
       <AstrolabeFallback />
@@ -100,7 +148,10 @@ export function HeroCanvas({
   return (
     <div
       ref={containerRef}
-      className="absolute inset-0 z-0 h-full w-full overflow-hidden"
+      onPointerDown={handlePointerDown}
+      className={`absolute inset-0 z-0 h-full w-full overflow-hidden ${
+        isDragging ? "cursor-grabbing" : "cursor-grab"
+      }`}
       aria-hidden="true"
     >
       {supported === false || reducedMotion ? (
@@ -111,13 +162,13 @@ export function HeroCanvas({
             <Canvas
               frameloop={isVisible ? "always" : "never"}
               dpr={isMobile ? [1, 1.5] : [1, 2]}
-              camera={{ position: [0, 0, isMobile ? 7.6 : 6.7], fov: 36 }}
+              camera={{ position: [0, 0, isMobile ? 8.2 : 6.7], fov: 36 }}
               gl={{
                 antialias: true,
                 alpha: false,
                 powerPreference: "high-performance",
                 toneMapping: 4, // ACESFilmicToneMapping
-                toneMappingExposure: 1.12,
+                toneMappingExposure: 1.15,
               }}
               onCreated={({ gl }) => {
                 gl.domElement.addEventListener("webglcontextlost", (e) => {
@@ -130,6 +181,7 @@ export function HeroCanvas({
               <AutonomousAstrolabe
                 scrollProgressRef={scrollProgressRef}
                 pointerRef={pointerRef}
+                spinRef={spinRef}
                 isMobile={isMobile}
               />
             </Canvas>
@@ -140,4 +192,8 @@ export function HeroCanvas({
       )}
     </div>
   );
+}
+
+function THREE_CLAMP(val: number, min: number, max: number) {
+  return Math.min(Math.max(val, min), max);
 }

@@ -11,6 +11,6 @@
 - Verify Ecosystem constellation node selection, neighbor highlighting, and inspector drawer updates.
 - Verify Project status filters, editorial showcase plates (no broken images), and navigation into `/projects/[slug]` + back navigation.
 - Verify Workflow pipeline stages animate on scroll.
-- Verify Contact links point accurately to `https://instagram.com/aditya.bhardwaj17` and `https://github.com/Adityabhardwaj1234`.
+- Verify Contact links point accurately to `https://instagram.com/aditya.agentic` and `https://github.com/Adityabhardwaj1234`.
 - Check responsive behavior at desktop (`1440x900`) and mobile (`390x844`) for zero horizontal overflow.
 - Confirm zero uncaught console errors or failed network requests on both local preview and live Vercel production URL.

@@ -1,6 +1,6 @@
 # ADITYA — ORCHESTRATES
 
-Personal digital presence of **Aditya Bhardwaj** (`@aditya.bhardwaj17`) — **Engineering Autonomy.**
+Personal digital presence of **Aditya Bhardwaj** (`@aditya.agentic`) — **Engineering Autonomy.**
 
 Built with Next.js 15, TypeScript, Tailwind CSS v4, Three.js / React Three Fiber, Framer Motion, and GSAP ScrollTrigger.
 

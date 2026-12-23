@@ -7,12 +7,14 @@ export interface BrushedMetalMaps {
 }
 
 /**
- * Generates lightweight procedural brushed-titanium bump and roughness maps
- * on offscreen canvases (zero network requests, instant initialization).
+ * Generates ultra-smooth, satin-machined brushed titanium bump and roughness
+ * maps on high-resolution offscreen canvases.
+ * Designed specifically to eliminate irregular blotchy specular artifacts under
+ * intense grazing studio lighting while keeping authentic fine CNC grain.
  */
 export function createBrushedMetalMaps(): BrushedMetalMaps {
-  const width = 512;
-  const height = 256;
+  const width = 1024;
+  const height = 512;
 
   const bumpCanvas = document.createElement("canvas");
   bumpCanvas.width = width;
@@ -25,61 +27,56 @@ export function createBrushedMetalMaps(): BrushedMetalMaps {
   const rCtx = roughCanvas.getContext("2d");
 
   if (bCtx && rCtx) {
-    bCtx.fillStyle = "#808080";
+    // Perfectly even satin mid-tone baseline
+    bCtx.fillStyle = "rgb(128,128,128)";
     bCtx.fillRect(0, 0, width, height);
 
-    rCtx.fillStyle = "#525252";
+    // Uniform silky satin roughness baseline (~0.27)
+    rCtx.fillStyle = "rgb(68,68,68)";
     rCtx.fillRect(0, 0, width, height);
 
-    // Deterministic pseudo-random streaks for directional brushing
-    let seed = 1337;
+    // Ultra-fine full-width anisotropic lathe brushing (zero blocky short patches)
+    let seed = 202617;
     const rand = () => {
       seed = (seed * 16807) % 2147483647;
       return (seed - 1) / 2147483646;
     };
 
-    for (let i = 0; i < 1600; i++) {
-      const y = rand() * height;
-      const x = rand() * width;
-      const len = 40 + rand() * 190;
-      const alpha = 0.04 + rand() * 0.14;
-      const bright = rand() > 0.5 ? 235 : 30;
-      bCtx.fillStyle = `rgba(${bright},${bright},${bright},${alpha})`;
-      bCtx.fillRect(x, y, len, 1);
+    for (let y = 0; y < height; y++) {
+      const wave = Math.sin(y * 0.09) * 3.5;
+      const bVal = Math.round(128 + wave + (rand() - 0.5) * 9);
+      bCtx.fillStyle = `rgb(${bVal},${bVal},${bVal})`;
+      bCtx.fillRect(0, y, width, 1);
 
-      const rVal = Math.floor(65 + rand() * 75);
-      rCtx.fillStyle = `rgba(${rVal},${rVal},${rVal},${alpha * 0.9})`;
-      rCtx.fillRect(x, y, len, 1.2);
+      const rVal = Math.round(68 + wave * 0.7 + (rand() - 0.5) * 7);
+      rCtx.fillStyle = `rgb(${rVal},${rVal},${rVal})`;
+      rCtx.fillRect(0, y, width, 1);
     }
 
-    // Subtle machined seam lines along the band circumference
-    bCtx.fillStyle = "rgba(10,10,10,0.85)";
-    bCtx.fillRect(0, Math.floor(height * 0.18), width, 2);
-    bCtx.fillRect(0, Math.floor(height * 0.82), width, 2);
-
-    bCtx.fillStyle = "rgba(220,220,220,0.45)";
-    bCtx.fillRect(0, Math.floor(height * 0.19), width, 1);
-    bCtx.fillRect(0, Math.floor(height * 0.81), width, 1);
-
-    // Precision tick marks along the band center
-    for (let x = 0; x < width; x += 32) {
-      const isMajor = x % 128 === 0;
-      bCtx.fillStyle = isMajor ? "rgba(0,0,0,0.8)" : "rgba(0,0,0,0.45)";
-      bCtx.fillRect(x, Math.floor(height * 0.44), isMajor ? 2 : 1, isMajor ? 28 : 14);
-    }
+    // Subtle soft horizontal sheen ribbons for uniform circular flow
+    const sheen = bCtx.createLinearGradient(0, 0, 0, height);
+    sheen.addColorStop(0, "rgba(255,255,255,0.03)");
+    sheen.addColorStop(0.5, "rgba(0,0,0,0.0)");
+    sheen.addColorStop(1, "rgba(255,255,255,0.03)");
+    bCtx.fillStyle = sheen;
+    bCtx.fillRect(0, 0, width, height);
   }
 
   const bumpMap = new THREE.CanvasTexture(bumpCanvas);
   bumpMap.wrapS = THREE.RepeatWrapping;
   bumpMap.wrapT = THREE.RepeatWrapping;
-  bumpMap.repeat.set(4, 1);
-  bumpMap.anisotropy = 4;
+  bumpMap.repeat.set(2, 1);
+  bumpMap.generateMipmaps = true;
+  bumpMap.minFilter = THREE.LinearMipmapLinearFilter;
+  bumpMap.anisotropy = 8;
 
   const roughnessMap = new THREE.CanvasTexture(roughCanvas);
   roughnessMap.wrapS = THREE.RepeatWrapping;
   roughnessMap.wrapT = THREE.RepeatWrapping;
-  roughnessMap.repeat.set(4, 1);
-  roughnessMap.anisotropy = 4;
+  roughnessMap.repeat.set(2, 1);
+  roughnessMap.generateMipmaps = true;
+  roughnessMap.minFilter = THREE.LinearMipmapLinearFilter;
+  roughnessMap.anisotropy = 8;
 
   return {
     bumpMap,

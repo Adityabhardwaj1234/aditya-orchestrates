@@ -16,8 +16,8 @@ export const SITE = {
   socials: {
     instagram: {
       label: "Instagram",
-      handle: "@aditya.bhardwaj17",
-      url: "https://instagram.com/aditya.bhardwaj17",
+      handle: "@aditya.agentic",
+      url: "https://instagram.com/aditya.agentic",
     },
     github: {
       label: "GitHub",

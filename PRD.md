@@ -6,8 +6,8 @@
 - **Primary Headline**: `Engineering Autonomy.`
 - **Owner**: Aditya Bhardwaj
 - **Positioning**: AI Systems Builder · Agentic Engineering · Multi-Agent Orchestration · AI-Native Software
-- **Primary Distribution**: Instagram bio (`@aditya.bhardwaj17`)
-- **Public Channels**: Instagram (`https://instagram.com/aditya.bhardwaj17`), GitHub (`https://github.com/Adityabhardwaj1234`)
+- **Primary Distribution**: Instagram bio (`@aditya.agentic`)
+- **Public Channels**: Instagram (`https://instagram.com/aditya.agentic`), GitHub (`https://github.com/Adityabhardwaj1234`)
 
 ## 2. Core Objectives
 1. Establish a museum-grade digital identity fusing pure-black cinematic 3D (`Three.js / React Three Fiber`) with disciplined Swiss editorial typography.

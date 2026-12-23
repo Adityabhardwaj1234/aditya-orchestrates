@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SITE } from "@/data/site";
+import { LogoMark } from "@/components/ui/LogoMark";
 
 export function Footer() {
   return (
@@ -11,9 +12,12 @@ export function Footer() {
             <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-titanium">
               {SITE.eyebrow}
             </p>
-            <p className="mt-3 font-display text-2xl tracking-tight text-platinum sm:text-3xl">
-              {SITE.brand}
-            </p>
+            <div className="mt-3 flex items-center gap-3">
+              <LogoMark className="h-6 w-6 text-platinum" />
+              <p className="font-display text-2xl tracking-tight text-platinum sm:text-3xl">
+                {SITE.brand}
+              </p>
+            </div>
             <p className="mt-2 font-serif text-xl italic text-silver">
               {SITE.tagline}
             </p>

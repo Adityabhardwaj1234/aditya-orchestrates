@@ -33,9 +33,17 @@
 html {
   background-color: var(--void);
   color: var(--platinum);
-  scroll-behavior: smooth;
   color-scheme: dark;
   overflow-x: clip;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
 
 body {

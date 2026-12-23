@@ -19,7 +19,7 @@ export function JourneySection() {
 
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <h2 className="font-display text-[clamp(2.2rem,4.6vw,4rem)] leading-[1.04] font-normal tracking-[-0.03em] text-platinum">
+            <h2 className="font-display text-[clamp(2.2rem,4.6vw,4rem)] leading-[1.08] font-normal tracking-[-0.03em] text-platinum">
               <MaskedLine>
                 <span>An evolving</span>
               </MaskedLine>
@@ -32,7 +32,7 @@ export function JourneySection() {
             </h2>
 
             <Reveal delay={0.15}>
-              <p className="mt-6 max-w-[42ch] text-[15px] leading-[1.72] text-silver/85">
+              <p className="mt-6 max-w-[44ch] text-[15px] leading-[1.75] text-silver/85">
                 My background is rooted in independent learning, building, and systematic
                 experimentation with modern AI development environments — no fabricated
                 titles, employment history, or invented timelines.
@@ -44,7 +44,7 @@ export function JourneySection() {
                 <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ash">
                   Active Environments &amp; Practice
                 </p>
-                <p className="mt-3 text-[13px] leading-[1.9] text-titanium">
+                <p className="mt-3 text-[13.5px] leading-[1.85] text-titanium">
                   OpenCode · Claude Code · Google ADK · Gemini · Antigravity · Cursor ·
                   MCP Integrations · Agentic Workflows · Multi-Agent Systems · RAG
                   Experimentation
@@ -58,37 +58,35 @@ export function JourneySection() {
               {JOURNEY_MILESTONES.map((milestone, idx) => (
                 <Reveal
                   key={milestone.title}
-                  delay={idx * 0.06}
-                  className="grid gap-4 py-8 sm:grid-cols-12"
+                  delay={idx * 0.05}
+                  className="py-7 sm:py-8"
                 >
-                  <div className="sm:col-span-3">
-                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-platinum">
-                      {milestone.period}
-                    </p>
-                    <p className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-ash">
-                      {milestone.type}
-                    </p>
+                  {/* Clean stacked editorial paragraph layout on mobile/tablet, crisp horizontal header on wide screens */}
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.18em]">
+                    <span className="text-platinum">{milestone.period}</span>
+                    <span className="text-ash" aria-hidden="true">·</span>
+                    <span className="text-titanium">{milestone.type}</span>
                   </div>
 
-                  <div className="sm:col-span-9">
-                    <h3 className="font-display text-xl font-normal tracking-tight text-platinum">
-                      {milestone.title}
-                    </h3>
-                    <p className="mt-2.5 text-[14px] leading-[1.72] text-silver/88">
-                      {milestone.summary}
-                    </p>
-                    {milestone.href && milestone.evidence && (
-                      <a
-                        href={milestone.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group mt-3.5 inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.14em] text-titanium transition-colors hover:text-platinum"
-                      >
-                        <span>{milestone.evidence}</span>
-                        <ArrowUpRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </a>
-                    )}
-                  </div>
+                  <h3 className="mt-3 font-display text-[clamp(1.25rem,2.2vw,1.5rem)] leading-[1.2] font-normal tracking-tight text-platinum">
+                    {milestone.title}
+                  </h3>
+
+                  <p className="mt-3 max-w-[65ch] text-[14.5px] leading-[1.78] text-silver/88 sm:text-[15px]">
+                    {milestone.summary}
+                  </p>
+
+                  {milestone.href && milestone.evidence && (
+                    <a
+                      href={milestone.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group mt-4 inline-flex max-w-full items-center gap-1.5 break-all font-mono text-[10px] tracking-[0.12em] text-titanium transition-colors hover:text-platinum"
+                    >
+                      <span>{milestone.evidence}</span>
+                      <ArrowUpRight className="h-3 w-3 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </a>
+                  )}
                 </Reveal>
               ))}
             </div>

@@ -27,7 +27,7 @@ export function Reveal({ children, delay = 0, className, y = 20 }: RevealProps) 
       <motion.div
         initial={{ opacity: 0, y }}
         animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y }}
-        transition={{ duration: 0.75, delay, ease: EASE_ARCH }}
+        transition={{ duration: 0.78, delay, ease: EASE_ARCH }}
       >
         {children}
       </motion.div>
@@ -43,10 +43,8 @@ interface MaskedLineProps {
 }
 
 /**
- * Observes the static outer wrapper (never the translated inner node) so
- * IntersectionObserver reliably fires even when the text begins offset below
- * its overflow-hidden mask. Uses valid inline-block <span> phrasing so it can
- * safely live inside <h1> / <h2> headings.
+ * Adds generous vertical descender room (pb/mb) inside the overflow-hidden
+ * mask so letters like y, j, g, and p never clip on tight display headlines.
  */
 export function MaskedLine({
   children,
@@ -59,18 +57,18 @@ export function MaskedLine({
   const prefersReduced = useReducedMotion();
 
   if (prefersReduced) {
-    return <span className={`block ${className ?? ""}`}>{children}</span>;
+    return <span className={`block pb-[0.12em] -mb-[0.12em] ${className ?? ""}`}>{children}</span>;
   }
 
   const shouldShow = immediate ? true : isInView;
 
   return (
-    <span ref={ref} className="block overflow-hidden">
+    <span ref={ref} className="block overflow-hidden pt-[0.04em] pb-[0.16em] -mt-[0.04em] -mb-[0.16em]">
       <motion.span
         className={`block ${className ?? ""}`}
-        initial={{ y: "100%", opacity: 0 }}
-        animate={shouldShow ? { y: "0%", opacity: 1 } : { y: "100%", opacity: 0 }}
-        transition={{ duration: 0.82, delay, ease: EASE_SETTLE }}
+        initial={{ y: "102%", opacity: 0 }}
+        animate={shouldShow ? { y: "0%", opacity: 1 } : { y: "102%", opacity: 0 }}
+        transition={{ duration: 0.85, delay, ease: EASE_SETTLE }}
       >
         {children}
       </motion.span>
